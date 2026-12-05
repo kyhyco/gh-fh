@@ -3,6 +3,15 @@ set -e
 
 FUZZYHUB_DIR=$(dirname "$(readlink -f "$0")")
 
+if [[ ${1-} == completion ]]; then
+  if [[ $# -eq 2 && $2 == bash ]]; then
+    cat "$FUZZYHUB_DIR/completions/fh.bash"
+    exit 0
+  fi
+  printf 'Usage: fh completion bash\n' >&2
+  exit 1
+fi
+
 source "$FUZZYHUB_DIR/commands/checkout.sh"
 source "$FUZZYHUB_DIR/commands/delete.sh"
 source "$FUZZYHUB_DIR/commands/pr.sh"
@@ -35,8 +44,9 @@ Options:
   remote add     - Add forked repositories to remote
   remote delete  - Delete remote
 
-  update         - Update Fuzzyhub
+  upgrade        - Update Fuzzyhub
   version        - Print version
+  completion bash - Generate Bash completion for fh
 EOF
 }
 
