@@ -29,6 +29,16 @@ gh extension install kyhyco/gh-fh
 alias fh="gh fh"
 ```
 
+### Bash completion
+
+Add this after the `fh` alias in your Bash startup file (typically `~/.bashrc`):
+
+```bash
+source <(gh fh completion bash)
+```
+
+In a new Bash session, press Tab after typing `fh `, `fh pr `, or `fh remote ` to complete commands. This works outside Git repositories and leaves GitHub CLI's own `gh` completion in place.
+
 ## Available commands
 
 ```bash
@@ -49,8 +59,9 @@ Options:
   remote add     - Add forked repositories to remote
   remote delete  - Delete remote
 
-  update         - Update Fuzzyhub
+  upgrade        - Update Fuzzyhub
   version        - Print version
+  completion bash - Generate Bash completion for fh
 ```
 
 ## Shell alias examples:
