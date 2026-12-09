@@ -19,12 +19,25 @@ Built with [fzf](https://github.com/junegunn/fzf) and [GitHub Graphql API](https
 
 ## Installation
 
+### Install as a GitHub CLI extension
+
 ```bash
 brew install gh fzf bat
 gh extension install kyhyco/gh-fh
 ```
 
-### Set shell alias
+### Install the Homebrew formula on macOS
+
+```bash
+brew tap kyhyco/gh-fh https://github.com/kyhyco/gh-fh.git
+brew install kyhyco/gh-fh/gh-fh
+gh-fh
+```
+
+The formula installs the standalone `gh-fh` command. Use `alias fh="gh-fh"`
+for a shorter name and `brew upgrade gh-fh` to update a Homebrew installation.
+
+### Set a shell alias for the GitHub CLI extension
 ```bash
 alias fh="gh fh"
 ```
